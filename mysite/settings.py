@@ -33,7 +33,7 @@ ALLOWED_HOSTS = [
 ]
 
 CSRF_TRUSTED_ORIGINS = [
-    'https://2btelecom.kz'
+    'https://2btelecom.kz',
     'https://2b.losdesign.ru'
 ]
 
