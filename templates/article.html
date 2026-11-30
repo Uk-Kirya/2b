@@ -1,0 +1,82 @@
+{% extends 'includes/base.html' %}
+
+{% load static %}
+{% load my_filters %}
+
+{% block title %}
+    {{ object }}
+{% endblock %}
+
+{% block keywords %}
+    {{ object.keywords }}
+{% endblock %}
+
+{% block description %}
+    {{ object.description }}
+{% endblock %}
+
+{% block title_twitter %}
+    {{ page }}
+{% endblock %}
+
+{% block og_title %}
+    {{ page }}
+{% endblock %}
+
+{% block og_description %}
+    {{ page.description }}
+{% endblock %}
+
+{% block content %}
+    <main>
+        <header class="page-hero">
+            <div class="wrap">
+                <nav class="breadcrumbs" aria-label="Хлебные крошки">
+                    <a href="{% url 'content:home' %}">Главная</a>
+                    <span aria-hidden="true">/</span>
+                    <a href="{% url 'content:page' slug='articles' %}">Статьи</a>
+                    <span aria-hidden="true">/</span>
+                    <span>{{ object }}</span>
+                </nav>
+                <h1 style="margin-top: 14px">{{ object }}</h1>
+                {% if object.subtitle %}
+                    <p class="lede">{{ object.subtitle }}</p>
+                {% endif %}
+            </div>
+        </header>
+
+        <section>
+            <div class="wrap article-layout">
+
+                <article class="article-content">
+                    <p class="mono">
+                        {% if object.minutes %}{{ object.minutes }} минут чтения ·{% endif %} {{ object.date|date:"j E Y" }}
+                    </p>
+                    {{ object.text | safe }}
+                </article>
+
+                <aside class="article-aside" aria-label="Дополнительная информация">
+                    <div class="aside-card">
+                        <span class="mono">{{ needs_consultation }}</span>
+                        <h2>{{ canal }}</h2>
+                        <p>{{ rasskaz }}</p>
+                        <a href="{% url 'content:page' slug='contacts' %}#form">Оставить заявку →</a>
+                    </div>
+                    <div class="aside-card">
+                        <span class="mono">Читайте также</span>
+                        {% for article in articles %}
+                            <article class="blog-card">
+                                <div class="body">
+                                    <h3 style="font-size: 1rem !important;">{{ article }}</h3>
+                                    <a class="btn mag" href="{% url 'content:article' slug=article.slug %}">
+                                        Читать статью →
+                                    </a>
+                                </div>
+                            </article>
+                        {% endfor %}
+                    </div>
+                </aside>
+            </div>
+        </section>
+    </main>
+{% endblock %}

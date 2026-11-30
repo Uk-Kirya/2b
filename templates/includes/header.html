@@ -1,0 +1,141 @@
+{% load static %}
+
+<nav class="top">
+    <div class="wrap">
+        <a class="logo" href="{% url 'content:home' %}" aria-label="2BTelecom, на главную">
+            <img
+                class="for-light"
+                src="{% static 'img/logo-light.png' %}"
+                alt="2BTelecom"
+                width="89"
+                height="42"
+            />
+        </a>
+        <ul id="site-menu">
+            <li class="nav-dropdown">
+                <button
+                    class="nav-dropdown-toggle"
+                    type="button"
+                    aria-expanded="false"
+                    aria-controls="internet-submenu"
+                >
+                    Интернет провайдер
+                </button>
+                <ul class="submenu" id="internet-submenu">
+                    <li>
+                        <a href="{% url 'content:page' slug='internetvip' %}">
+                            Интернет для бизнеса в Алматы и Казахстане
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{% url 'content:page' slug='internet-tarif' %}">
+                            Тарифы
+                        </a>
+                    </li>
+                </ul>
+            </li>
+            <li class="nav-dropdown">
+                <button
+                    class="nav-dropdown-toggle"
+                    type="button"
+                    aria-expanded="false"
+                    aria-controls="services-submenu"
+                >
+                    Услуги
+                </button>
+                <ul class="submenu" id="services-submenu">
+                    <li>
+                        <a href="{% url 'content:page' slug='provaider' %}">
+                            Интернет для бизнеса
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{% url 'content:page' slug='ip' %}">
+                            IP телефония
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{% url 'content:page' slug='videonablyudenie' %}">
+                            Видеонаблюдение
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{% url 'content:page' slug='vols' %}">
+                            Монтаж ВОЛС
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{% url 'content:page' slug='sks' %}">
+                            Монтаж СКС
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{% url 'content:page' slug='data-centr' %}">
+                            Услуги дата-центра
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{% url 'content:page' slug='oblachnye-resheniya' %}">
+                            Облачные решения
+                        </a>
+                    </li>
+                </ul>
+            </li>
+            <li class="nav-dropdown">
+                <button
+                    class="nav-dropdown-toggle"
+                    type="button"
+                    aria-expanded="false"
+                    aria-controls="about-submenu"
+                >
+                    О нас
+                </button>
+                <ul class="submenu" id="about-submenu">
+                    <li>
+                        <a href="{% url 'content:page' slug='o-nas' %}">
+                            О компании
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{% url 'content:page' slug='clients' %}">
+                            Клиенты
+                        </a>
+                    </li>
+                </ul>
+            </li>
+            <li>
+                <a href="{% url 'content:page' slug='articles' %}">
+                    Статьи
+                </a>
+            </li>
+            <li>
+                <a href="{% url 'content:page' slug='contacts' %}">
+                    Контакты
+                </a>
+            </li>
+        </ul>
+        <div class="nav-right">
+            {% if request.path == '/' %}
+                <a class="btn primary mag" href="#contact">
+                    <span>Онлайн заявка</span>
+                </a>
+            {% else %}
+                <a class="btn primary mag" href="{% url 'content:page' slug='contacts' %}#contact">
+                    <span>Онлайн заявка</span>
+                </a>
+            {% endif %}
+            <button
+                class="menu-toggle"
+                id="menu-toggle"
+                type="button"
+                aria-expanded="false"
+                aria-controls="site-menu"
+            >
+                <span class="sr">Открыть меню</span>
+                <span class="menu-bar" aria-hidden="true"></span>
+                <span class="menu-bar" aria-hidden="true"></span>
+                <span class="menu-bar" aria-hidden="true"></span>
+            </button>
+        </div>
+    </div>
+</nav>

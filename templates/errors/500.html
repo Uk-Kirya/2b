@@ -1,0 +1,23 @@
+{% extends 'includes/base.html' %}
+
+{% block title %}
+    Техническая ошибка — 500
+{% endblock %}
+
+{% block content %}
+    <main class="error-page">
+        <div class="wrap">
+            <p class="error-code" aria-hidden="true">500</p>
+            <h1>Сервис временно недоступен</h1>
+            <p>Мы уже работаем над восстановлением страницы. Попробуйте обновить её немного позже или свяжитесь с нашей командой удобным способом.</p>
+            <div class="ctas">
+                <a class="btn primary mag" href="{% url 'content:home' %}">
+                    <span>На главную</span>
+                </a>
+                <a class="btn mag" href="{% url 'content:page' slug='contacts' %}">
+                    <span>Связаться с нами</span>
+                </a>
+            </div>
+        </div>
+    </main>
+{% endblock %}

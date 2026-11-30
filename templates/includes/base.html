@@ -1,0 +1,82 @@
+{% load static %}
+
+<!doctype html>
+<html>
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <link rel="stylesheet" href="{% static 'css/style.css' %}" />
+    <title>{% block title %} Title {% endblock %}</title>
+    <link rel="shortcut icon" href="{% static 'img/fav.png' %}" type="image/png">
+    <link rel="canonical" href="{{ request.build_absolute_uri }}" />
+
+    <meta name="keywords" content="{% block keywords %}{% endblock %}">
+    <meta name="description" content="{% block description %}{% endblock %}" />
+    <meta name="author" content="2BTelecom — Услуги интернет провайдера">
+	<meta name="twitter:card" content="summary_large_image" />
+	<meta name="twitter:title" content="{% block title_twitter %}{% endblock %}" />
+	<meta property="og:locale" content="ru_RU" />
+	<meta property="og:type" content="website" />
+	<meta property="og:title" content="{% block og_title %}{% endblock %}" />
+	<meta property="og:description" content="{% block og_description %}{% endblock %}" />
+	<meta property="og:url" content="{{ request.build_absolute_uri }}" />
+	<meta property="og:site_name" content="Услуги интернет провайдера" />
+	<meta property="article:modified_time" content="2025-07-23T17:27:02+00:00" />
+	<meta property="og:image" content="{% static 'img/og_image.png' %}" />
+	<meta property="og:image:width" content="1000" />
+	<meta property="og:image:height" content="520" />
+	<meta property="og:image:type" content="image/png" />
+
+    <!-- Meta Pixel Code -->
+    <script type='text/javascript'>
+        !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+        n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+        n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+        t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+        document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    </script>
+    <!-- End Meta Pixel Code -->
+
+    <!-- Yandex.Metrica counter -->
+    <script type="text/javascript">
+        (function (m, e, t, r, i, k, a) {
+            m[i] = m[i] || function () {
+                (m[i].a = m[i].a || []).push(arguments)
+            };
+            m[i].l = 1 * new Date();
+            k = e.createElement(t), a = e.getElementsByTagName(t)[0], k.async = 1, k.src = r, a.parentNode.insertBefore(k, a)
+        })
+
+        (window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
+
+        ym("106720422", "init", {
+            clickmap: true,
+            trackLinks: true,
+            accurateTrackBounce: true,
+            webvisor: true,
+            ecommerce: "dataLayer",
+            params: {
+                __ym: {
+                    "ymCmsPlugin": {
+                        "cms": "wordpress",
+                        "cmsVersion":"7.1",
+                        "pluginVersion": "1.2.4",
+                        "ymCmsRip": "3983467137"
+                    }
+                }
+            }
+        });
+    </script>
+    <!-- /Yandex.Metrica counter -->
+
+</head>
+<body class="home-page">
+
+    <div class="spine" aria-hidden="true"><i></i><b></b></div>
+
+    {% include 'includes/header.html' %}
+    {% block content %}{% endblock %}
+    {% include 'includes/footer.html' %}
+
+</body>
+</html>

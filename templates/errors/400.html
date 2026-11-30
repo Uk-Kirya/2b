@@ -1,0 +1,23 @@
+{% extends 'includes/base.html' %}
+
+{% block title %}
+    Страница не найдена — 404
+{% endblock %}
+
+{% block content %}
+    <main class="error-page">
+        <div class="wrap">
+            <p class="error-code" aria-hidden="true">404</p>
+            <h1>Эта страница не найдена</h1>
+            <p>Возможно, ссылка устарела или адрес был введён с ошибкой. Вернитесь на главную или напишите нам — поможем найти нужную информацию.</p>
+            <div class="ctas">
+                <a class="btn primary mag" href="{% url 'content:home' %}">
+                    <span>На главную</span>
+                </a>
+                <a class="btn mag" href="{% url 'content:page' slug='contacts' %}">
+                    <span>Связаться с нами</span>
+                </a>
+            </div>
+        </div>
+    </main>
+{% endblock %}

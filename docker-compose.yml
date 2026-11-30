@@ -1,0 +1,11 @@
+services:
+  django:
+    build: .
+    container_name: 2b
+    volumes:
+      - .:/app
+      - ./media:/app/media
+      - ./staticfiles:/app/staticfiles
+    ports:
+      - "8002:8000"
+    restart: always

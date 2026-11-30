@@ -1,0 +1,25 @@
+# Логи
+*.log
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Настройки редактора (VSCode)
+.vscode/
+
+# Системный файл (MacOS)
+.DS_Store
+
+# База данных
+*.sqlite3
+
+# Папки с загруженными данными
+media/
+
+# Папка с сообщениями
+sent_emails/
+
+# Папка с загруженными файлами
+uploads/

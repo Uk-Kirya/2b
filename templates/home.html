@@ -1,0 +1,283 @@
+{% extends 'includes/base.html' %}
+
+{% load static %}
+{% load my_filters %}
+
+{% block title %}
+    {{ title }}
+{% endblock %}
+
+{% block keywords %}
+    {{ keywords }}
+{% endblock %}
+
+{% block description %}
+    {{ description }}
+{% endblock %}
+
+{% block title_twitter %}
+    Главная страница
+{% endblock %}
+
+{% block og_title %}
+    Надежный интернет-провайдер для бизнеса в Казахстане
+{% endblock %}
+
+{% block og_description %}
+    2BTelecom — интернет-провайдер для B2B. Качественная оптика, IP-телефония, видеонаблюдение, монтаж ВОЛС и СКС. Работаем по всей РК.
+{% endblock %}
+
+{% block content %}
+    <header class="hero" id="top">
+        <canvas id="fiber" aria-hidden="true"></canvas>
+        <canvas id="icon3d" aria-hidden="true"></canvas>
+        <div class="wrap">
+            <div class="eyebrow">
+                <span class="chip mono"><i></i>{{ hero_1 }}</span>
+                <span class="mono">{{ hero_2 }}</span>
+            </div>
+            <h1 id="headline" aria-label="Интернет для бизнеса в Алматы. До 10 Гбит/с.">
+                {{ hero_h1 | safe }}
+            </h1>
+            <p class="lede">
+                {{ hero_lead | safe }}
+            </p>
+            <div class="ctas">
+                <a class="btn primary mag" href="#contact">
+                    <span>Подключить офис</span>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M5 12h14M13 6l6 6-6 6" />
+                    </svg>
+                </a>
+                <a class="btn mag" href="#services">
+                    <span>Все услуги</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <section class="speed" id="speed">
+        <div class="wrap speed-grid">
+            <div class="rv">
+                <h2 class="mono">{{ block_2_1 }}</h2>
+                <div class="gauge" aria-label="10 гигабит в секунду">
+                    {{ block_2_3 | safe }}
+                </div>
+                <p class="copy">{{ block_2_2 }}</p>
+            </div>
+            <div class="lanes rv" style="--rd: 0.15s">
+                <div class="lane">
+                    <header>
+                        {{ block_2_4 | safe }}
+                    </header>
+                    <div class="track"><span></span><span></span><span></span></div>
+                </div>
+                <div class="lane">
+                    <header>
+                        {{ block_2_5 | safe }}
+                    </header>
+                    <div class="track down">
+                        <span></span><span></span><span></span>
+                    </div>
+                </div>
+                <div class="sym">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M7 7h13l-4-4M17 17H4l4 4" />
+                    </svg>
+                    {{ block_2_6 | safe }}
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="services" style="background: var(--bg-2)">
+        <div class="wrap">
+            <div class="head rv">
+                <div>
+                    <span class="mono">{{ block_3_1 }}</span>
+                    <h2 style="margin-top: 14px">
+                        {{ block_3_2 | safe }}
+                    </h2>
+                </div>
+                <p>{{ block_3_3 }}</p>
+            </div>
+
+            <div class="svc">
+                {% for card in cards %}
+                    <article class="card rv tilt">
+                        <div class="in">
+                            <div class="idx">
+                                {{ card.icon_svg | safe }}
+                                <span class="stat">{{ card.tag }}</span>
+                            </div>
+                            <h3>{{ card }}</h3>
+                            <p>{{ card.description }}</p>
+                            <div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: center;">
+                                {% if card.has_button %}
+                                    <a class="btn mag" href="#contact">
+                                        <span>Подключить</span>
+                                    </a>
+                                {% endif %}
+                                <a class="more" href="{{ card.more }}" style="margin-top: 0; padding-top: 0;">
+                                    Подробнее →
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <section id="geo">
+        <div class="wrap map-wrap">
+            <div class="rv">
+                <span class="mono">{{ block_4_1 }}</span>
+                <h2 style="margin-top: 14px">{{ block_4_2 }}</h2>
+                <p class="copy">{{ block_4_3 }}</p>
+                <div class="legend">
+                    <span><i class="f"></i>{{ block_4_4 }}</span>
+                    <span><i></i>{{ block_4_5 }}</span>
+                </div>
+            </div>
+            <div class="mapbox rv" style="--rd: 0.1s">
+                <svg id="kz" viewBox="0 0 1000 560" role="img" aria-label="Схема: офис 2BTelecom соединён с восемью районами Алматы">
+                    <g id="kzmap" aria-hidden="true"></g>
+                    <g id="kzlinks"></g>
+                    <g id="kznodes"></g>
+                </svg>
+            </div>
+        </div>
+    </section>
+
+    <section style="padding-top: 0" id="adv">
+        <div class="wrap">
+            <h2 class="sr">{{ block_5_1 }}</h2>
+            <div class="adv">
+                {% for benefit in benefits %}
+                    <article class="card rv tilt">
+                        <div class="in">
+                            <div class="idx">
+                                {{ benefit.icon_svg | safe }}
+                                <span class="big">{{ benefit.tag | safe }}</span>
+                            </div>
+                            <h3>{{ benefit }}</h3>
+                            <p>{{ benefit.description }}</p>
+                        </div>
+                    </article>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <div class="clients" id="clients">
+        <div class="wrap">
+            <div class="head rv">
+                <div>
+                    <span class="mono">{{ block_6_1 }}</span>
+                    <h2 style="margin-top: 14px">{{ block_6_2 }}</h2>
+                </div>
+                <p>{{ block_6_3 }}</p>
+            </div>
+        </div>
+        <div class="belt" id="belt" role="list" aria-label="Логотипы клиентов">
+            {% for client in clients %}
+                <div class="plate {% if client.fill %} fill {% endif %}" role="listitem">
+                    {% if client.image %}
+                        <img src="{{ client.image.url }}" alt="{{ client.image_alt }}" loading="lazy" />
+                    {% endif %}
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <section id="about">
+        <div class="wrap about">
+            <p class="quote rv">{{ block_7_1 | safe }}</p>
+            <div class="body rv" style="--rd: 0.1s">
+                <h2 class="mono">{{ block_7_2 }}</h2>
+                <p>{{ block_7_3 }}</p>
+                <p>{{ block_7_4 }}</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="faq" style="padding-top: 0">
+        <div class="wrap faq">
+            <div class="rv">
+                <span class="mono">{{ block_8_1 }}</span>
+                <h2 style="margin-top: 14px">{{ block_8_2 }}</h2>
+                <p class="lead">{{ block_8_3 }}</p>
+            </div>
+            <div class="qa rv" style="--rd: 0.1s">
+                {% for question in questions %}
+                    <details {% if forloop.first %}open{% endif %}>
+                        <summary>{{ question }}</summary>
+                        <p>{{ question.answer }}</p>
+                    </details>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" style="padding-top: 0">
+        <div class="wrap">
+            <div class="cta rv">
+                <div>
+                    <p class="mono">{{ form_1 }}</p>
+                    <h2 style="margin-top: 14px">{{ form_2 }}</h2>
+                    <div class="contacts">
+                        <div class="row">
+                            <div>
+                                <b>{{ phone_1 }}</b>
+                                <small>{{ schedule }}</small>
+                            </div>
+                            <button class="copy-btn" data-copy="{{ phone_1 | phone }}">
+                                Копировать
+                            </button>
+                        </div>
+                        <div class="row">
+                            <div>
+                                <b>{{ phone_2 }}</b>
+                                <small>WhatsApp</small>
+                            </div>
+                            <button class="copy-btn" data-copy="{{ phone_2 | phone }}">
+                                Копировать
+                            </button>
+                        </div>
+                        <div class="row">
+                            <div>
+                                <b>{{ email }}</b>
+                                <small>{{ location }}</small>
+                            </div>
+                            <button class="copy-btn" data-copy="{{ email }}">
+                                Копировать
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <form action="{% url 'content:application' %}" method="post" novalidate>
+                    {% csrf_token %}
+                    <div class="field">
+                        <label for="f-name">Ваше имя</label>
+                        <input id="f-name" name="name" autocomplete="name" placeholder="Айгерим" />
+                    </div>
+                    <div class="field">
+                        <label for="f-company">Компания</label>
+                        <input id="f-company" name="company" autocomplete="organization" placeholder="ТОО «…»" />
+                    </div>
+                    <div class="field">
+                        <label for="f-phone">Телефон</label>
+                        <input id="f-phone" name="phone" type="tel" autocomplete="tel" placeholder="+7 (___) - ___ - __ - __" />
+                    </div>
+                    <button class="btn primary mag" type="submit">
+                        <span>Отправить заявку</span>
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M5 12h14M13 6l6 6-6 6" />
+                        </svg>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+{% endblock %}

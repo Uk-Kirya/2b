@@ -1,0 +1,211 @@
+{% extends 'includes/base.html' %}
+
+{% load static %}
+{% load my_filters %}
+
+{% block title %}
+    {{ page }}
+{% endblock %}
+
+{% block keywords %}
+    {{ page.keywords }}
+{% endblock %}
+
+{% block description %}
+    {{ page.description }}
+{% endblock %}
+
+{% block title_twitter %}
+    {{ page }}
+{% endblock %}
+
+{% block og_title %}
+    {{ page }}
+{% endblock %}
+
+{% block og_description %}
+    {{ page.description }}
+{% endblock %}
+
+{% block content %}
+    <main>
+        <header class="page-hero">
+            <div class="wrap">
+                <nav class="breadcrumbs" aria-label="Хлебные крошки">
+                    <a href="{% url 'content:home' %}">Главная</a>
+                    <span aria-hidden="true">/</span>
+                    <span>{{ page }}</span>
+                </nav>
+                <h1 style="margin-top: 14px">{{ page }}</h1>
+                {% if page.subtitle %}
+                    <p class="lede">{{ page.subtitle }}</p>
+                {% endif %}
+            </div>
+        </header>
+
+        {% if page.type == 'service' %}
+            <section>
+                <div class="wrap article-layout">
+
+                    <article class="article-content">
+                        {{ page.text | safe }}
+                    </article>
+
+                    <aside class="article-aside" aria-label="Дополнительная информация">
+                        <div class="aside-card">
+                            <span class="mono">Нужна консультация?</span>
+                            <h2>Подберём канал под вашу задачу</h2>
+                            <p>Расскажите о локации и количестве сотрудников — предложим оптимальный вариант подключения.</p>
+                            <a href="{% url 'content:page' slug='contacts' %}#form">Оставить заявку →</a>
+                        </div>
+                    </aside>
+
+                </div>
+            </section>
+        {% endif %}
+
+        {% if page.type == 'text' %}
+            <section>
+                <div class="wrap article-layout">
+
+                    <article class="article-content">
+                        {{ page.text | safe }}
+                    </article>
+
+                    <aside class="article-aside" aria-label="Дополнительная информация">
+                        <div class="aside-card">
+                            <span class="mono">{{ needs_consultation }}</span>
+                            <h2>{{ canal }}</h2>
+                            <p>{{ rasskaz }}</p>
+                            <a href="{% url 'content:page' slug='contacts' %}#form">Оставить заявку →</a>
+                        </div>
+                    </aside>
+
+                </div>
+            </section>
+        {% endif %}
+
+        {% if page.type == 'clients' %}
+            <section>
+                <div class="wrap">
+                    <div class="blog-grid">
+                        {% for client in clients %}
+                            <article class="blog-card">
+                                {% if client.image %}
+                                    <picture style="width: 100%; height: 200px; display: flex; align-items: center; justify-content: center;">
+                                        <img src="{{ client.image.url }}" alt="{{ client }}" loading="lazy">
+                                    </picture>
+                                {% endif %}
+                                <div class="body">
+                                    <h2>{{ client }}</h2>
+                                </div>
+                            </article>
+                        {% endfor %}
+                    </div>
+                </div>
+            </section>
+        {% endif %}
+
+        {% if page.type == 'blog' %}
+            <section>
+                <div class="wrap">
+                    <div class="blog-grid">
+                        {% for article in articles %}
+                            <article class="blog-card">
+                                {% if article.image %}
+                                    <a class="cover" href="{% url 'content:article' slug=article.slug %}" aria-label="Открыть статью: {{ article }}">
+                                        <img src="{{ article.image.url }}" alt="{{ article }}" loading="lazy">
+                                    </a>
+                                {% endif %}
+                                <div class="body">
+                                    <a href="{% url 'content:article' slug=article.slug %}">
+                                        <h2>{{ article }}</h2>
+                                    </a>
+                                    <p>{{ article.subtitle }}</p>
+                                    <div style="display: flex; justify-content: start; align-items: end;">
+                                        <a class="btn mag" href="#">Читать статью →</a>
+                                    </div>
+                                </div>
+                            </article>
+                        {% endfor %}
+                    </div>
+                </div>
+            </section>
+        {% endif %}
+
+        {% if page.type == 'contacts' %}
+            <section>
+                <div class="wrap contact-layout">
+                    <div>
+                        <span class="mono">Контактные данные</span>
+                        <h2 style="margin-top: 14px">Будем на связи</h2>
+                        <div class="contact-details">
+                            <article class="contact-card">
+                                <b>{{ phone_1 }}</b>
+                                <p>Звонки {{ schedule }}</p>
+                                <button class="copy-btn" data-copy="{{ phone_1 | phone }}" style="margin-top: 14px">
+                                    Копировать
+                                </button>
+                            </article>
+                            <article class="contact-card">
+                                <b>{{ phone_2 }}</b>
+                                <p>WhatsApp</p>
+                                <button class="copy-btn" data-copy="{{ phone_2 | phone }}" style="margin-top: 14px">
+                                    Копировать
+                                </button>
+                            </article>
+                            <article class="contact-card">
+                                <b>{{ email }}</b>
+                                <p>Почта для обращений</p>
+                                <button class="copy-btn" data-copy="{{ email }}" style="margin-top: 14px">
+                                    Копировать
+                                </button>
+                            </article>
+                            <article class="contact-card">
+                                <b>БЦ «Sirius»</b>
+                                <p>{{ location }}</p>
+                            </article>
+                        </div>
+                    </div>
+                    <iframe class="map-frame" title="Карта офиса 2BTelecom" src="{{ map | safe }}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+            </section>
+
+            <section id="contact" style="padding-top: 0">
+                <div class="wrap">
+                    <div class="cta rv">
+                        <div>
+                            <p class="mono">{{ form_1 }}</p>
+                            <h2 style="margin-top: 14px">{{ form_2 }}</h2>
+                            <p style="margin-top: 20px; color: color-mix(in srgb, var(--inv-fg) 74%, transparent);">
+                                {{ form_3 }}
+                            </p>
+                        </div>
+                        <form action="{% url 'content:application' %}" method="post" novalidate>
+                            {% csrf_token %}
+                            <div class="field">
+                                <label for="f-name">Ваше имя</label>
+                                <input id="f-name" name="name" autocomplete="name" placeholder="Айгерим" />
+                            </div>
+                            <div class="field">
+                                <label for="f-company">Компания</label>
+                                <input id="f-company" name="company" autocomplete="organization" placeholder="ТОО «…»" />
+                            </div>
+                            <div class="field">
+                                <label for="f-phone">Телефон</label>
+                                <input id="f-phone" name="phone" type="tel" autocomplete="tel" placeholder="+7 (___) - ___ - __ - __" />
+                            </div>
+                            <button class="btn primary mag" type="submit">
+                                <span>Отправить заявку</span>
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M5 12h14M13 6l6 6-6 6" />
+                                </svg>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+        {% endif %}
+
+    </main>
+{% endblock %}

@@ -1,0 +1,317 @@
+{% load static %}
+{% load my_filters %}
+
+<footer>
+    <div class="wrap">
+        <div class="cols">
+            <div>
+                <a class="logo" href="#top" aria-label="2BTelecom, на главную">
+                    <img
+                        class="for-light"
+                        src="{% static 'img/logo-light.png' %}"
+                        alt="2BTelecom"
+                        width="89"
+                        height="42"
+                        loading="lazy"
+                    />
+                </a>
+                <p style="margin-top: 16px">{{ footer_text }}</p>
+            </div>
+            <nav aria-label="Услуги">
+                <h2>Услуги</h2>
+                <ul>
+                    <li>
+                        <a href="{% url 'content:page' slug='provaider' %}">
+                            Интернет для бизнеса
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{% url 'content:page' slug='ip' %}">
+                            IP телефония
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{% url 'content:page' slug='videonablyudenie' %}">
+                            Видеонаблюдение
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{% url 'content:page' slug='vols' %}">
+                            Монтаж ВОЛС
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{% url 'content:page' slug='sks' %}">
+                            Монтаж СКС
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{% url 'content:page' slug='data-centr' %}">
+                            Услуги дата-центра
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{% url 'content:page' slug='oblachnye-resheniya' %}">
+                            Облачные решения
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+            <nav aria-label="Компания">
+                <h2>Компания</h2>
+                <ul>
+                    <li>
+                        <a href="{% url 'content:page' slug='o-nas' %}">
+                            О нас
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{% url 'content:page' slug='internet-tarif' %}">
+                            Тарифы
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{% url 'content:page' slug='internetvip' %}">
+                            Интернет‑провайдер
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{% url 'content:page' slug='articles' %}">
+                            Статьи
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{% url 'content:page' slug='contacts' %}">
+                           Контакты
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+            <div>
+                <h2>Контакты</h2>
+                <address>
+                    <span>{{ too }}</span>
+                    <span>{{ location }}</span>
+                    <span>{{ phone_1 }}</span>
+                    <span>{{ phone_2 }} · WhatsApp</span>
+                    <span>{{ email }}</span>
+                    <span>Звонки {{ schedule }} · поддержка 24/7</span>
+                </address>
+            </div>
+        </div>
+        <div class="bottom">
+            <span>© ТОО «2BTelecom», Алматы</span>
+            <span class="mono">Все права защищены</span>
+        </div>
+    </div>
+</footer>
+
+{% if messages %}
+    <div class="toast-overlay" id="toastOverlay">
+        <div class="toast" role="alert" aria-live="polite">
+            <div class="toast__icon" aria-hidden="true">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="2"
+                     stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20 6 9 17l-5-5"/>
+                </svg>
+            </div>
+            <div class="toast__content">
+                <h3 class="toast__title">Готово!</h3>
+                {% for message in messages %}
+                    <p class="toast__text">{{ message }}</p>
+                {% endfor %}
+            </div>
+            <button class="toast__close" id="toastClose" aria-label="Закрыть">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="2"
+                     stroke-linecap="round">
+                    <path d="M18 6 6 18M6 6l12 12"/>
+                </svg>
+            </button>
+        </div>
+    </div>
+{% endif %}
+
+<style>
+    /* Оверлей — блюр фона */
+.toast-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+
+    background: rgba(10, 20, 40, 0.35);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+
+    /* Плавное появление оверлея */
+    opacity: 0;
+    animation: toastFadeIn 0.35s ease forwards;
+}
+
+.toast-overlay.is-hiding {
+    animation: toastFadeOut 0.3s ease forwards;
+}
+
+/* Само окно */
+.toast {
+    position: relative;
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    max-width: 420px;
+    width: 100%;
+    padding: 24px 56px 24px 24px;
+
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow:
+        0 20px 40px rgba(0, 0, 0, 0.15),
+        0 4px 12px rgba(0, 0, 0, 0.08);
+
+    /* Плавное появление + лёгкий «подскок» */
+    transform: translateY(20px) scale(0.96);
+    opacity: 0;
+    animation: toastPopIn 0.4s cubic-bezier(0.22, 1, 0.36, 1) 0.05s forwards;
+}
+
+.toast-overlay.is-hiding .toast {
+    animation: toastPopOut 0.25s ease forwards;
+}
+
+/* Иконка-галочка */
+.toast__icon {
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #e7f7ee;
+    color: #16a34a;
+}
+
+/* Текст */
+.toast__content {
+    flex: 1;
+    min-width: 0;
+}
+
+.toast__title {
+    margin: 0 0 4px;
+    font-size: 18px;
+    font-weight: 600;
+    color: #111827;
+}
+
+.toast__text {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.5;
+    color: #4b5563;
+    word-wrap: break-word;
+}
+
+/* Кнопка закрытия */
+.toast__close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 32px;
+    height: 32px;
+    border: none;
+    background: transparent;
+    border-radius: 8px;
+    cursor: pointer;
+    color: #9ca3af;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.15s, color 0.15s;
+}
+
+.toast__close:hover {
+    background: #f3f4f6;
+    color: #111827;
+}
+
+/* Анимации */
+@keyframes toastFadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+@keyframes toastFadeOut {
+    from { opacity: 1; }
+    to   { opacity: 0; }
+}
+
+@keyframes toastPopIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.96);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes toastPopOut {
+    from {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+    to {
+        opacity: 0;
+        transform: translateY(10px) scale(0.97);
+    }
+}
+
+/* Адаптив */
+@media (max-width: 480px) {
+    .toast {
+        flex-direction: column;
+        text-align: center;
+        align-items: center;
+        padding: 28px 20px 20px;
+    }
+    .toast__content { text-align: center; }
+}
+</style>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+    const overlay = document.getElementById('toastOverlay');
+    if (!overlay) return;
+
+    const closeBtn = document.getElementById('toastClose');
+
+    const hide = () => {
+        overlay.classList.add('is-hiding');
+        overlay.addEventListener('animationend', () => overlay.remove(), { once: true });
+    };
+
+    closeBtn?.addEventListener('click', hide);
+
+    // Закрытие по клику на фон
+    overlay.addEventListener('click', (e) => {
+        if (e.target === overlay) hide();
+    });
+
+    // Закрытие по Esc
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') hide();
+    });
+
+    // Автозакрытие через 5 секунд
+    setTimeout(hide, 5000);
+});
+</script>
+
+<script src="{% static 'js/scripts.js' %}"></script>
