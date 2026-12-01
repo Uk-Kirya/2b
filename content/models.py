@@ -172,7 +172,7 @@ class Article(models.Model):
     class Meta:
         verbose_name = 'Статья'
         verbose_name_plural = 'Статьи'
-        ordering = 'order',
+        ordering = '-date',
 
     title = models.CharField(max_length=500, blank=False, verbose_name='Заголовок')
     subtitle = models.TextField(blank=True, verbose_name='Подзаголовок')

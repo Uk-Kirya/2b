@@ -1,5 +1,6 @@
 from django.contrib import messages
 from django.core.mail import send_mail
+from django.core.paginator import Paginator
 from django.shortcuts import render, get_object_or_404, redirect
 from django.template.loader import render_to_string
 from django.views import View
@@ -67,11 +68,18 @@ class PageView(View):
 
         context = {
             'page': page,
-            'articles': Article.objects.all(),
         }
 
         if page.type == 'clients':
             context['clients'] = Client.objects.all()
+
+        if page.type == 'blog':
+            articles_list = Article.objects.all()
+
+            paginator = Paginator(articles_list, 6)
+            articles = paginator.get_page(request.GET.get('page'))
+
+            context['articles'] = articles
 
         return render(request, 'page.html', context=context)
 
