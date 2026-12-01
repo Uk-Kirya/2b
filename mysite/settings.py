@@ -159,9 +159,9 @@ EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
 EMAIL_HOST = 'connect.smtp.bz'
 EMAIL_PORT = 587
 EMAIL_USE_TLS = True
-EMAIL_HOST_USER = 'no-reply@2btelecom.kz'
+EMAIL_HOST_USER = 'site@2btelecom.kz'
 EMAIL_HOST_PASSWORD = 'F$o}8x{P\4>wS2<'
-DEFAULT_FROM_EMAIL = 'no-reply@2btelecom.kz'
+DEFAULT_FROM_EMAIL = 'site@2btelecom.kz'
 
 LOGS_DIR = BASE_DIR / 'logs'
 LOGS_DIR.mkdir(parents=True, exist_ok=True)
