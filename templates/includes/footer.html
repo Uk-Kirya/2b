@@ -82,14 +82,24 @@
                 </ul>
             </nav>
             <div>
-                <h2>Контакты</h2>
                 <address>
-                    <span>{{ too }}</span>
+                    {# <span>{{ too }}</span> #}
+
+                    <h2 style="margin-bottom: 0;">БЦ «Sirius»</h2>
                     <span>{{ location }}</span>
+
+                    <h2 style="margin-top: 1rem; margin-bottom: 0;">Коммерческий отдел</h2>
                     <span>{{ phone_1 }}</span>
-                    <span>{{ phone_2 }} · WhatsApp</span>
+                    <span>+7 (700) 352-88-99</span>
+
+                    <h2 style="margin-top: 1rem; margin-bottom: 0;">Отдел бухгалтерии</h2>
+                    <span>+7 (747) 470-41-92</span>
+
+                    <h2 style="margin-top: 1rem; margin-bottom: 0;">Тех.поддержка WhatsApp</h2>
+                    <span>{{ phone_2 }}</span>
+
+                    <h2 style="margin-top: 1rem; margin-bottom: 0;">Почта для обращений</h2>
                     <span>{{ email }}</span>
-                    <span>Звонки {{ schedule }} · поддержка 24/7</span>
                 </address>
             </div>
         </div>
@@ -129,183 +139,183 @@
 
 <style>
     /* Оверлей — блюр фона */
-.toast-overlay {
-    position: fixed;
-    inset: 0;
-    z-index: 9999;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
-
-    background: rgba(10, 20, 40, 0.35);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-
-    /* Плавное появление оверлея */
-    opacity: 0;
-    animation: toastFadeIn 0.35s ease forwards;
-}
-
-.toast-overlay.is-hiding {
-    animation: toastFadeOut 0.3s ease forwards;
-}
-
-/* Само окно */
-.toast {
-    position: relative;
-    display: flex;
-    gap: 16px;
-    align-items: flex-start;
-    max-width: 420px;
-    width: 100%;
-    padding: 24px 56px 24px 24px;
-
-    background: #ffffff;
-    border-radius: 16px;
-    box-shadow:
-        0 20px 40px rgba(0, 0, 0, 0.15),
-        0 4px 12px rgba(0, 0, 0, 0.08);
-
-    /* Плавное появление + лёгкий «подскок» */
-    transform: translateY(20px) scale(0.96);
-    opacity: 0;
-    animation: toastPopIn 0.4s cubic-bezier(0.22, 1, 0.36, 1) 0.05s forwards;
-}
-
-.toast-overlay.is-hiding .toast {
-    animation: toastPopOut 0.25s ease forwards;
-}
-
-/* Иконка-галочка */
-.toast__icon {
-    flex-shrink: 0;
-    width: 44px;
-    height: 44px;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: #e7f7ee;
-    color: #16a34a;
-}
-
-/* Текст */
-.toast__content {
-    flex: 1;
-    min-width: 0;
-}
-
-.toast__title {
-    margin: 0 0 4px;
-    font-size: 18px;
-    font-weight: 600;
-    color: #111827;
-}
-
-.toast__text {
-    margin: 0;
-    font-size: 15px;
-    line-height: 1.5;
-    color: #4b5563;
-    word-wrap: break-word;
-}
-
-/* Кнопка закрытия */
-.toast__close {
-    position: absolute;
-    top: 12px;
-    right: 12px;
-    width: 32px;
-    height: 32px;
-    border: none;
-    background: transparent;
-    border-radius: 8px;
-    cursor: pointer;
-    color: #9ca3af;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: background 0.15s, color 0.15s;
-}
-
-.toast__close:hover {
-    background: #f3f4f6;
-    color: #111827;
-}
-
-/* Анимации */
-@keyframes toastFadeIn {
-    from { opacity: 0; }
-    to   { opacity: 1; }
-}
-
-@keyframes toastFadeOut {
-    from { opacity: 1; }
-    to   { opacity: 0; }
-}
-
-@keyframes toastPopIn {
-    from {
-        opacity: 0;
-        transform: translateY(20px) scale(0.96);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-    }
-}
-
-@keyframes toastPopOut {
-    from {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-    }
-    to {
-        opacity: 0;
-        transform: translateY(10px) scale(0.97);
-    }
-}
-
-/* Адаптив */
-@media (max-width: 480px) {
-    .toast {
-        flex-direction: column;
-        text-align: center;
+    .toast-overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        display: flex;
         align-items: center;
-        padding: 28px 20px 20px;
+        justify-content: center;
+        padding: 20px;
+
+        background: rgba(10, 20, 40, 0.35);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+
+        /* Плавное появление оверлея */
+        opacity: 0;
+        animation: toastFadeIn 0.35s ease forwards;
     }
-    .toast__content { text-align: center; }
-}
+
+    .toast-overlay.is-hiding {
+        animation: toastFadeOut 0.3s ease forwards;
+    }
+
+    /* Само окно */
+    .toast {
+        position: relative;
+        display: flex;
+        gap: 16px;
+        align-items: flex-start;
+        max-width: 420px;
+        width: 100%;
+        padding: 24px 56px 24px 24px;
+
+        background: #ffffff;
+        border-radius: 16px;
+        box-shadow:
+            0 20px 40px rgba(0, 0, 0, 0.15),
+            0 4px 12px rgba(0, 0, 0, 0.08);
+
+        /* Плавное появление + лёгкий «подскок» */
+        transform: translateY(20px) scale(0.96);
+        opacity: 0;
+        animation: toastPopIn 0.4s cubic-bezier(0.22, 1, 0.36, 1) 0.05s forwards;
+    }
+
+    .toast-overlay.is-hiding .toast {
+        animation: toastPopOut 0.25s ease forwards;
+    }
+
+    /* Иконка-галочка */
+    .toast__icon {
+        flex-shrink: 0;
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #e7f7ee;
+        color: #16a34a;
+    }
+
+    /* Текст */
+    .toast__content {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .toast__title {
+        margin: 0 0 4px;
+        font-size: 18px;
+        font-weight: 600;
+        color: #111827;
+    }
+
+    .toast__text {
+        margin: 0;
+        font-size: 15px;
+        line-height: 1.5;
+        color: #4b5563;
+        word-wrap: break-word;
+    }
+
+    /* Кнопка закрытия */
+    .toast__close {
+        position: absolute;
+        top: 12px;
+        right: 12px;
+        width: 32px;
+        height: 32px;
+        border: none;
+        background: transparent;
+        border-radius: 8px;
+        cursor: pointer;
+        color: #9ca3af;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: background 0.15s, color 0.15s;
+    }
+
+    .toast__close:hover {
+        background: #f3f4f6;
+        color: #111827;
+    }
+
+    /* Анимации */
+    @keyframes toastFadeIn {
+        from { opacity: 0; }
+        to   { opacity: 1; }
+    }
+
+    @keyframes toastFadeOut {
+        from { opacity: 1; }
+        to   { opacity: 0; }
+    }
+
+    @keyframes toastPopIn {
+        from {
+            opacity: 0;
+            transform: translateY(20px) scale(0.96);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+    }
+
+    @keyframes toastPopOut {
+        from {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+        to {
+            opacity: 0;
+            transform: translateY(10px) scale(0.97);
+        }
+    }
+
+    /* Адаптив */
+    @media (max-width: 480px) {
+        .toast {
+            flex-direction: column;
+            text-align: center;
+            align-items: center;
+            padding: 28px 20px 20px;
+        }
+        .toast__content { text-align: center; }
+    }
 </style>
 
 <script>
     document.addEventListener('DOMContentLoaded', () => {
-    const overlay = document.getElementById('toastOverlay');
-    if (!overlay) return;
+        const overlay = document.getElementById('toastOverlay');
+        if (!overlay) return;
 
-    const closeBtn = document.getElementById('toastClose');
+        const closeBtn = document.getElementById('toastClose');
 
-    const hide = () => {
-        overlay.classList.add('is-hiding');
-        overlay.addEventListener('animationend', () => overlay.remove(), { once: true });
-    };
+        const hide = () => {
+            overlay.classList.add('is-hiding');
+            overlay.addEventListener('animationend', () => overlay.remove(), { once: true });
+        };
 
-    closeBtn?.addEventListener('click', hide);
+        closeBtn?.addEventListener('click', hide);
 
-    // Закрытие по клику на фон
-    overlay.addEventListener('click', (e) => {
-        if (e.target === overlay) hide();
+        // Закрытие по клику на фон
+        overlay.addEventListener('click', (e) => {
+            if (e.target === overlay) hide();
+        });
+
+        // Закрытие по Esc
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') hide();
+        });
+
+        // Автозакрытие через 5 секунд
+        setTimeout(hide, 5000);
     });
-
-    // Закрытие по Esc
-    document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') hide();
-    });
-
-    // Автозакрытие через 5 секунд
-    setTimeout(hide, 5000);
-});
 </script>
 
 <script src="{% static 'js/scripts.js' %}"></script>
