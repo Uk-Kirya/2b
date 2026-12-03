@@ -28,13 +28,22 @@ DEBUG = False
 ALLOWED_HOSTS = [
     '127.0.0.1',
     'localhost',
+
+    # IP сервера для тестирования
+    '141.133.156.7',
+
+    # Основной домен
     '2btelecom.kz',
-    '2b.losdesign.ru'
+    'www.2btelecom.kz',
 ]
 
 CSRF_TRUSTED_ORIGINS = [
+    # Тестирование по IP
+    'http://141.133.156.7:8080',
+
+    # Основной домен
     'https://2btelecom.kz',
-    'https://2b.losdesign.ru'
+    'https://www.2btelecom.kz',
 ]
 
 
