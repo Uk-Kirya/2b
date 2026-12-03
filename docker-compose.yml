@@ -1,11 +1,44 @@
 services:
+
+  # Django + Gunicorn
   django:
     build: .
-    container_name: 2b
+    container_name: 2b_django
+
+    restart: always
+
     volumes:
       - .:/app
       - ./media:/app/media
       - ./staticfiles:/app/staticfiles
-    ports:
-      - "8002:8000"
+
+    expose:
+      - "8000"
+
+    networks:
+      - app_network
+
+  # Nginx
+  nginx:
+    image: nginx:alpine
+    container_name: 2b_nginx
+
     restart: always
+
+    ports:
+      - "80:80"
+
+    volumes:
+      - ./nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./staticfiles:/app/staticfiles:ro
+      - ./media:/app/media:ro
+
+    depends_on:
+      - django
+
+    networks:
+      - app_network
+
+networks:
+  app_network:
+    driver: bridge
