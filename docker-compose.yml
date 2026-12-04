@@ -20,6 +20,7 @@ services:
     restart: always
     ports:
       - "141.133.156.7:80:80"
+      - "141.133.156.7:443:443"
     volumes:
       - ./nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
       - ./staticfiles:/app/staticfiles:ro
