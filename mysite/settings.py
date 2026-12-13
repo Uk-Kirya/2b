@@ -78,8 +78,8 @@ ROOT_URLCONF = 'mysite.urls'
 
 # Ключи Google reCAPTCHA v2 («Я не робот»). Если хотя бы один не указан,
 # форма работает без reCAPTCHA.
-RECAPTCHA_SITE_KEY = ''
-RECAPTCHA_SECRET_KEY = ''
+RECAPTCHA_SITE_KEY = '6Ldmx0YuAAAAAITQ2hrl-Uih3q11o6hogTSb45cK'
+RECAPTCHA_SECRET_KEY = '6Ldmx0YuAAAAAKSgRLXRlly4aX3H_119STDHrs8W'
 
 TEMPLATES = [
     {
