@@ -23,7 +23,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = 'django-insecure-y^r^0lazeq4pox^5s8zergsynuh!_*fu7r+y2o-78k4q@kj5+p'
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = False
+DEBUG = True
 
 ALLOWED_HOSTS = [
     '127.0.0.1',
@@ -75,6 +75,11 @@ MIDDLEWARE = [
 ]
 
 ROOT_URLCONF = 'mysite.urls'
+
+# Ключи Google reCAPTCHA v2 («Я не робот»). Если хотя бы один не указан,
+# форма работает без reCAPTCHA.
+RECAPTCHA_SITE_KEY = ''
+RECAPTCHA_SECRET_KEY = ''
 
 TEMPLATES = [
     {

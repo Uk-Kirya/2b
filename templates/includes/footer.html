@@ -121,8 +121,8 @@
                 </svg>
             </div>
             <div class="toast__content">
-                <h3 class="toast__title">Готово!</h3>
                 {% for message in messages %}
+                    <h3 class="toast__title">{% if message.level_tag == 'error' %}Ошибка{% else %}Готово!{% endif %}</h3>
                     <p class="toast__text">{{ message }}</p>
                 {% endfor %}
             </div>

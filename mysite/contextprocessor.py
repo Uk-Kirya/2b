@@ -1,11 +1,17 @@
 from typing import Any
 from django.http import HttpRequest
+from django.conf import settings
 from content.models import Variable
 
 
 def context_all(request: HttpRequest) -> dict[str, Any]:
 
     context = {
+        "recaptcha_site_key": (
+            settings.RECAPTCHA_SITE_KEY.strip()
+            if settings.RECAPTCHA_SITE_KEY.strip() and settings.RECAPTCHA_SECRET_KEY.strip()
+            else ''
+        ),
         "too": Variable.objects.get(name='too').title,
         "footer_text": Variable.objects.get(name='footer_text').text,
         "phone_1": Variable.objects.get(name='phone_1').title,

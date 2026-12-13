@@ -1,13 +1,20 @@
+import json
+import logging
+from urllib.error import URLError
+from urllib.parse import urlencode
+from urllib.request import Request, urlopen
+
 from django.contrib import messages
+from django.conf import settings
 from django.core.mail import send_mail
 from django.core.paginator import Paginator
 from django.shortcuts import render, get_object_or_404, redirect
 from django.template.loader import render_to_string
 from django.views import View
 from django.views.generic.detail import DetailView
-from mysite import settings
-
 from .models import Page, Variable, Card, Benefit, Client, Questions, Article, Application
+
+logger = logging.getLogger(__name__)
 
 
 class HomePageView(View):
@@ -100,6 +107,30 @@ class ArticleView(DetailView):
 
 class ApplicationView(View):
     def post(self, request, **kwargs):
+        site_key = settings.RECAPTCHA_SITE_KEY.strip()
+        secret_key = settings.RECAPTCHA_SECRET_KEY.strip()
+        if site_key and secret_key:
+            token = request.POST.get('g-recaptcha-response', '').strip()
+            if not token:
+                messages.error(request, 'Пожалуйста, подтвердите, что вы не робот.')
+                return redirect(request.META.get('HTTP_REFERER', '/'))
+
+            verification_request = Request(
+                'https://www.google.com/recaptcha/api/siteverify',
+                data=urlencode({'secret': secret_key, 'response': token}).encode('utf-8'),
+                method='POST',
+            )
+            try:
+                with urlopen(verification_request, timeout=5) as response:
+                    result = json.load(response)
+                verified = isinstance(result, dict) and result.get('success') is True
+            except (URLError, TimeoutError, OSError, ValueError):
+                logger.warning('Не удалось проверить reCAPTCHA', exc_info=True)
+                verified = False
+            if not verified:
+                messages.error(request, 'Не удалось пройти проверку reCAPTCHA. Попробуйте ещё раз.')
+                return redirect(request.META.get('HTTP_REFERER', '/'))
+
         name = request.POST.get('name')
         company = request.POST.get('company')
         phone = request.POST.get('phone')
