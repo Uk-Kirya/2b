@@ -172,6 +172,8 @@ EMAIL_HOST_USER = 'no-reply@losplatform.ru'
 EMAIL_HOST_PASSWORD = '35XcbbEsayE5'
 DEFAULT_FROM_EMAIL = 'no-reply@losplatform.ru'
 
+EMAIL_ADMIN='ai2btelecom.kz@yandex.kz'
+
 LOGS_DIR = BASE_DIR / 'logs'
 LOGS_DIR.mkdir(parents=True, exist_ok=True)
 LOGFILE_NAME = LOGS_DIR / 'mysite.log'

@@ -120,12 +120,12 @@ class ApplicationView(View):
                 'Заявка с сайта',
                 message,
                 settings.EMAIL_HOST_USER,
-                ['udarnik.kirill@mail.ru'],
+                [settings.EMAIL_ADMIN],
                 html_message=message,
                 fail_silently=False
             )
         except Exception as e:
-            print("EMAIL ERROR:", e)
+            messages.error(request, 'Ошибка отправки заявки!')
 
         messages.success(request, 'Ваша заявка успешно отправлена!')
         return redirect(request.META.get('HTTP_REFERER', '/'))
