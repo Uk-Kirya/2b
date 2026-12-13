@@ -11,6 +11,7 @@ def context_all(request: HttpRequest) -> dict[str, Any]:
         "phone_1": Variable.objects.get(name='phone_1').title,
         "phone_2": Variable.objects.get(name='phone_2').title,
         "phone_3": Variable.objects.get(name='phone_3').title,
+        "phone_4": Variable.objects.get(name='phone_4').title,
         "email": Variable.objects.get(name='email').title,
         "schedule": Variable.objects.get(name='schedule').title,
         "location": Variable.objects.get(name='location').title,
