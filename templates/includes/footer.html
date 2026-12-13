@@ -113,19 +113,30 @@
 {% if messages %}
     <div class="toast-overlay" id="toastOverlay">
         <div class="toast" role="alert" aria-live="polite">
-            <div class="toast__icon" aria-hidden="true">
-                <svg width="32" height="32" viewBox="0 0 24 24" fill="none"
-                     stroke="currentColor" stroke-width="2"
-                     stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M20 6 9 17l-5-5"/>
-                </svg>
-            </div>
-            <div class="toast__content">
-                {% for message in messages %}
+            {% for message in messages %}
+                <div class="toast__message">
+                    <div class="toast__icon{% if message.level_tag == 'error' %} toast__icon--error{% endif %}" aria-hidden="true">
+                        {% if message.level_tag == 'error' %}
+                            <svg width="26" height="26" viewBox="0 0 24 24" fill="none"
+                                 stroke="currentColor" stroke-width="2"
+                                 stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 7v6"/>
+                                <path d="M12 17h.01"/>
+                            </svg>
+                        {% else %}
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none"
+                                 stroke="currentColor" stroke-width="2"
+                                 stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M20 6 9 17l-5-5"/>
+                            </svg>
+                        {% endif %}
+                    </div>
+                    <div class="toast__content">
                     <h3 class="toast__title">{% if message.level_tag == 'error' %}Ошибка{% else %}Готово!{% endif %}</h3>
                     <p class="toast__text">{{ message }}</p>
-                {% endfor %}
-            </div>
+                    </div>
+                </div>
+            {% endfor %}
             <button class="toast__close" id="toastClose" aria-label="Закрыть">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
                      stroke="currentColor" stroke-width="2"
@@ -165,6 +176,7 @@
     .toast {
         position: relative;
         display: flex;
+        flex-direction: column;
         gap: 16px;
         align-items: flex-start;
         max-width: 420px;
@@ -187,7 +199,14 @@
         animation: toastPopOut 0.25s ease forwards;
     }
 
-    /* Иконка-галочка */
+    .toast__message {
+        display: flex;
+        gap: 16px;
+        align-items: flex-start;
+        width: 100%;
+    }
+
+    /* Иконка уведомления */
     .toast__icon {
         flex-shrink: 0;
         width: 44px;
@@ -198,6 +217,11 @@
         justify-content: center;
         background: #e7f7ee;
         color: #16a34a;
+    }
+
+    .toast__icon--error {
+        background: #dc2626;
+        color: #ffffff;
     }
 
     /* Текст */
